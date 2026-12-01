@@ -10,6 +10,11 @@ var prodUrl = PACKAGE.production.url + '/' + buildName + '@' + buildVersion +  '
 
 
 module.exports = {
+    configureWebpack: {
+      externals: {
+        leaflet: 'L'
+      }
+    },
     publicPath: process.env.NODE_ENV === 'production'
       ? prodUrl
       : '/',

@@ -1,6 +1,6 @@
 {
   "name": "geodesy-plotter-vjs",
-  "version": "1.9.12",
+  "version": "1.9.13",
   "description": "Component to search and display Gnss products",
   "production": {
     "url": "https://cdn.jsdelivr.net/gh/terresolide"
@@ -29,7 +29,7 @@
     "@fortawesome/vue-fontawesome": "^2.0.10",
     "formater-auth-service-js": "github:terresolide/formater-auth-service-js",
     "hopscotch": "^0.3.1",
-    "leaflet": "^1.7.1",
+    "leaflet": "^1.9.4",
     "leaflet-draw": "^1.0.4",
     "leaflet.markercluster": "^1.5.3",
     "moment": "^2.29.3",
