@@ -28,11 +28,11 @@ library.add(faAngleLeft, faAnglesLeft, faAngleRight, faAnglesRight, faArrowsAlt,
  faLocationDot, faMap, faQuestion, faSearch, faTriangleExclamation, faRightFromBracket, faRightToBracket, faSpinner, 
  faUser, farCircle)
 
-const savedCluster = window.L ? {
-  MarkerClusterGroup: window.L.MarkerClusterGroup,
-  markerClusterGroup: window.L.markerClusterGroup,
-  MarkerCluster: window.L.MarkerCluster
-} : null;
+// const savedCluster = window.L ? {
+//   MarkerClusterGroup: window.L.MarkerClusterGroup,
+//   markerClusterGroup: window.L.markerClusterGroup,
+//   MarkerCluster: window.L.MarkerCluster
+// } : null;
 import App from './App.vue'
 import router from './router'
 import makeStore from './store'
@@ -51,9 +51,9 @@ config.env = process.env.NODE_ENV
 const store = makeStore(config)
 
 // On réattache le plugin externe sur le nouveau window.L de Vue
-if (savedCluster && window.L && !window.L.markerClusterGroup) {
-  Object.assign(window.L, savedCluster);
-}
+// if (savedCluster && window.L && !window.L.markerClusterGroup) {
+//   Object.assign(window.L, savedCluster);
+// }
 
 //import vueCustomElement from 'vue-custom-element';
 //Vue.use(vueCustomElement);

@@ -85,9 +85,10 @@ import 'leaflet/dist/leaflet.css'
 import 'leaflet-draw/dist/leaflet.draw.css'
 import 'leaflet.markercluster/dist/MarkerCluster.Default.css'
 var L = require('leaflet')
+window.L = L
 import { Icon } from 'leaflet';
 L.TilesControl = require('../modules/leaflet.tiles.js')
-import {MarkerClusterGroup} from 'leaflet.markercluster'
+require('leaflet.markercluster/dist/leaflet.markercluster.js');
 L.Control.Legend = require('../modules/leaflet.legend.js')
 L.Control.Overview = require('../modules/leaflet.overview.js')
 delete Icon.Default.prototype._getIconUrl;
