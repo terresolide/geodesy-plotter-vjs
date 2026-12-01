@@ -966,6 +966,10 @@ export default {
       } 
       var zoomMax = this.zoomMax
       console.log('tile=' + index + '..ie ' + tiles[index])
+
+console.log('Type de L.MarkerClusterGroup :', typeof L.MarkerClusterGroup, L.MarkerClusterGroup);
+console.log('Type de L.markerClusterGroup :', typeof L.markerClusterGroup, L.markerClusterGroup);
+
       this.markers[tile] = L.markerClusterGroup({
         polygonOptions:{weight:1, color: '#00008b', opacity:1, fillOpacity:0.1},
         disableClusteringAtZoom: null,
