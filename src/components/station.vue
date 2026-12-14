@@ -298,7 +298,13 @@
                 <div style="font-size:0.9rem;display:inline-block;width:calc(100% - 165px);">local, {{file.properties.procItrfRef}} minus ENU <br>mean motion (mm/yr): <br>{{file.properties.meanVelocityRef}}</div>
                 </template>
             </div>
-           <div style="font-size:0.8rem;height:175px;">
+              <div v-if="file.properties.archives" style="float:right;width:calc(25% - 5px);max-width:80px;font-size:0.8rem;">
+                <label>Archives</label>
+               <div style="margin-left:10px;" v-for="(archive, key) in file.properties.archives">
+                <a :href="archive.file" target="_blank"><font-awesome-icon icon="fa-solid fa-download" /> {{ key }}</a>
+              </div>
+            </div>
+           <div style="font-size:0.8rem;height:190px;width:75%;">
             <div><label>Solution</label>
              <span class="station-link"  @click="goToSolution(file.solution)" style="position:relative;margin-left:-5px;" @contextmenu="menuContext($event)">{{file.solution}}
                  <div class="menu-context" @click="closeMenuContext($event)">
@@ -314,7 +320,8 @@
             <div><label>Product Type</label> <span style="letter-spacing: .07em;">{{file.productType}}</span></div>
             <div><label>Product date range</label> {{date2str(file.tempStart)}} &rarr; {{date2str(file.tempEnd)}}</div>
             <div><label>Updated</label> {{date2str(file.creationDate)}}</div>
-            <div v-for="value, key in file.properties" v-if="key !== 'img' && key!== 'file' && key!=='fillRate' && key !== 'refFrame' && key !== 'procItrfRef' && key !== 'meanVelocityRef'" >
+            <div v-for="value, key in file.properties" v-if="key !== 'img' && key!== 'file' && key!=='fillRate' && key !== 'refFrame' &&
+             key !== 'procItrfRef' && key !== 'meanVelocityRef' && key !== 'archives'" >
               <span v-if="key === 'doi'"><label>{{labelize(key)}}</label> <a class="station-link" :href="'https://doi.org/' + value" target="_blank">{{value}}</a></span>
               <span v-else-if="key === 'operator'"><label>Analysis center</label> {{value}}</span>
               <span v-else-if="key === 'dataSource'"><label>Data Source</label>
@@ -326,7 +333,9 @@
               <span v-else-if="!(key === 'products' && file.solution === 'GAMIT-GLOBK')"> <label>{{labelize(key)}}</label> {{value}}</span>
             </div>
             <div v-if="file.properties.fillRate"><label>Fill Rate</label> {{Math.round(file.properties.fillRate * 100)}} %</div>
-         </div>
+          
+          </div>
+          
          
          <div style="text-align:center;position:relative;">
               <div v-if="file.productType === 'POSITION' && offsets" class="interactive"  style="position:absolute;top:2px;right:4px;background:rgba(255,255,255,0.4);">
