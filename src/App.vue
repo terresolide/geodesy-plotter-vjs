@@ -182,6 +182,9 @@ export default {
       })
     },
     searchCodeLists () {
+      if (this.$store.state.undermaintenance) {
+        this.maintenance = true
+      }
       var url = this.$store.getters['api'] + 'codelists/'
       if (this.$store.state.solution) {
         url += this.$store.state.solution
